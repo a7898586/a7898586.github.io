@@ -69,6 +69,12 @@
 
     /* Hero */
     .hero{ padding:56px 0 8px; }
+    .heroGrid{
+      display:grid; grid-template-columns:1.55fr 1fr; gap:44px;
+      align-items:start;
+    }
+    @media (max-width:900px){ .heroGrid{ grid-template-columns:1fr; } }
+    .heroSide{ padding-top:6px; }
     .kicker{
       font-family:var(--mono); font-size:11px; letter-spacing:.22em;
       color:var(--accent); text-transform:uppercase; margin-bottom:18px;
@@ -119,12 +125,12 @@
     }
 
     /* Main two-column: work left, profile right */
-    .main{
-      margin-top:48px;
-      display:grid; grid-template-columns:1.6fr 1fr; gap:40px;
-      align-items:start;
+    .main{ margin-top:48px; }
+    .workGrid{
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+      margin-top:22px; align-items:start;
     }
-    @media (max-width:900px){ .main{ grid-template-columns:1fr; } }
+    @media (max-width:900px){ .workGrid{ grid-template-columns:1fr; } }
 
     .sectionLabel{
       font-family:var(--mono); font-size:11px; letter-spacing:.22em;
@@ -176,7 +182,6 @@
     .workCard{
       border:1px solid var(--stroke); border-radius:14px;
       background:var(--panel); overflow:hidden;
-      margin-bottom:18px;
     }
     .workImg{
       display:block; width:100%; height:230px;
@@ -296,6 +301,8 @@
     </header>
 
     <section class="hero">
+      <div class="heroGrid">
+        <div>
       <div class="kicker">Mechanical System Design — Portfolio</div>
       <h1>Kwangwon (Andy) Lee</h1>
       <p class="role">Senior Mechanical Design Professional · Electro-Mechanical Systems · System Architecture · DFM/DFA</p>
@@ -305,6 +312,42 @@
         Before that at <b>Alentic</b>, I led the mechanical architecture of a portable CBC diagnostic system under <b>ISO 13485</b> design controls, and at <b>Pantech</b> I led mechanical design and mass production of <b>15+ mobile programs at 200K–1M+ units</b> per model.
         Strong ownership of system-level mechanical architecture, <b>PCB-to-enclosure integration</b>, precision mechanisms, injection-molded enclosures, tolerance stack-up, and DFM/DFA within tightly constrained electronic assemblies.
       </p>
+        </div>
+      <aside class="heroSide">
+        <div class="card">
+          <h2>Quick Profile</h2>
+          <p class="sub">High-signal summary for recruiters and hiring managers.</p>
+          <div class="pills">
+            <div class="pill"><b>20+</b> <small>years</small></div>
+            <div class="pill"><b>System</b> <small>ownership</small></div>
+            <div class="pill"><b>PCB</b> <small>integration</small></div>
+            <div class="pill"><b>DFM/DFA</b> <small>+ tooling</small></div>
+            <div class="pill"><b>1M+</b> <small>units</small></div>
+          </div>
+          <p class="sub" style="margin-top:14px;">Download the full PDF for detailed case studies, visuals, and outcomes.</p>
+          <div class="ctaRow">
+            <a class="btnPrimary" href="./Andy_Lee_Mechanical_Portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
+            <a class="btnSecondary" href="./Andy_Lee_Mechanical_Portfolio.pdf" download>Download</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="noteTitle">NDA / Sharing Notice</div>
+          <div class="noteText">
+            This site includes high-level summaries only. No confidential drawings, specifications, or internal documents are shared publicly.
+            The PDF is provided for recruiting/interview purposes.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="noteTitle">Quick Tip</div>
+          <div class="noteText">
+            If the PDF link shows 404, confirm the PDF is uploaded to the repo root and the filename matches exactly.
+            Current filename: <code>Andy_Lee_Mechanical_Portfolio.pdf</code>
+          </div>
+        </div>
+      </aside>
+      </div>
 
       <div class="stats">
         <div class="stat">
@@ -351,6 +394,7 @@
     <div class="main">
       <section>
         <div class="sectionLabel">Selected Work</div>
+        <div class="workGrid">
 
         <article class="workCard">
           <img class="workImg" src="./Myant%20image.png" alt="Myant SKIIN — smart textile wearable, blood pressure and ECG monitoring" />
@@ -408,42 +452,9 @@
             <div class="foot">Full program scope and design ownership are included in the portfolio PDF.</div>
           </div>
         </article>
+        </div>
       </section>
 
-      <aside>
-        <div class="card">
-          <h2>Quick Profile</h2>
-          <p class="sub">High-signal summary for recruiters and hiring managers.</p>
-          <div class="pills">
-            <div class="pill"><b>20+</b> <small>years</small></div>
-            <div class="pill"><b>System</b> <small>ownership</small></div>
-            <div class="pill"><b>PCB</b> <small>integration</small></div>
-            <div class="pill"><b>DFM/DFA</b> <small>+ tooling</small></div>
-            <div class="pill"><b>1M+</b> <small>units</small></div>
-          </div>
-          <p class="sub" style="margin-top:14px;">Download the full PDF for detailed case studies, visuals, and outcomes.</p>
-          <div class="ctaRow">
-            <a class="btnPrimary" href="./Andy_Lee_Mechanical_Portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
-            <a class="btnSecondary" href="./Andy_Lee_Mechanical_Portfolio.pdf" download>Download</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="noteTitle">NDA / Sharing Notice</div>
-          <div class="noteText">
-            This site includes high-level summaries only. No confidential drawings, specifications, or internal documents are shared publicly.
-            The PDF is provided for recruiting/interview purposes.
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="noteTitle">Quick Tip</div>
-          <div class="noteText">
-            If the PDF link shows 404, confirm the PDF is uploaded to the repo root and the filename matches exactly.
-            Current filename: <code>Andy_Lee_Mechanical_Portfolio.pdf</code>
-          </div>
-        </div>
-      </aside>
     </div>
 
     <footer>
