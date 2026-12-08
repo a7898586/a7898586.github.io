@@ -9,583 +9,453 @@
 
   <style>
     :root{
-      --bg:#070a12;
-      --panel:rgba(255,255,255,.05);
-      --panel2:rgba(255,255,255,.035);
-      --stroke:rgba(255,255,255,.10);
-      --stroke2:rgba(255,255,255,.14);
-      --text:#eef2ff;
-      --muted:rgba(238,242,255,.78);
-      --muted2:rgba(238,242,255,.58);
-      --shadow: 0 18px 60px rgba(0,0,0,.45);
-      --radius:22px;
-      --radius2:26px;
-
-      --accent:#9ad9ff;
-      --accent2:#b8a7ff;
-
-      --btnText:#0c1224;
-      --btnPrimaryA: rgba(159,182,255,.95);
-      --btnPrimaryB: rgba(184,167,255,.85);
-
-      --max:1180px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --bg:#07080a;
+      --bg2:#0a0c0f;
+      --panel:#0e1116;
+      --panel2:#12161d;
+      --stroke:rgba(255,255,255,.07);
+      --stroke2:rgba(255,255,255,.12);
+      --text:#dde3e8;
+      --muted:#8b95a1;
+      --muted2:#5c6672;
+      --accent:#7d9b96;
+      --accent-dim:rgba(125,155,150,.10);
+      --accent-ink:#0a0c10;
+      --max:1060px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     *{ box-sizing:border-box; }
     html,body{ height:100%; }
     body{
       margin:0;
-      font-family: var(--sans);
+      font-family:var(--sans);
       color:var(--text);
       background:
-        radial-gradient(900px 650px at 18% 10%, rgba(184,167,255,.22), transparent 58%),
-        radial-gradient(900px 650px at 85% 22%, rgba(154,217,255,.18), transparent 55%),
-        radial-gradient(900px 650px at 50% 88%, rgba(154,217,255,.08), transparent 60%),
-        linear-gradient(180deg, #070a12 0%, #050714 70%, #040610 100%);
+        radial-gradient(800px 420px at 50% -8%, rgba(125,155,150,.05), transparent 60%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
       overflow-x:hidden;
     }
 
     a{ color:inherit; text-decoration:none; }
     a:hover{ text-decoration:underline; text-underline-offset:3px; }
 
-    .wrap{ max-width: var(--max); margin: 0 auto; padding: 18px 18px 44px; }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:0 22px 48px; }
 
-    /* Top bar */
-    .topRow{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:14px;
-    }
-    .topLeft{
-      display:flex; align-items:center; gap:10px;
-      color:var(--muted2);
-      font-size:13px;
-      padding:10px 12px;
-      border:1px solid var(--stroke);
-      border-radius:999px;
-      background: rgba(255,255,255,.03);
-      backdrop-filter: blur(10px);
-    }
-    .dot{
-      width:9px; height:9px; border-radius:99px;
-      background: rgba(154,217,255,.9);
-      box-shadow: 0 0 0 5px rgba(154,217,255,.10);
-    }
-    .topRight{
-      display:flex; gap:10px; align-items:center;
-    }
-    .tinyBtn{
-      border:1px solid var(--stroke);
-      background: rgba(255,255,255,.03);
-      color:var(--muted);
-      padding:9px 12px;
-      border-radius:999px;
-      font-size:13px;
-      backdrop-filter: blur(10px);
-      cursor:pointer;
-    }
-    .tinyBtn:hover{ border-color: rgba(154,217,255,.30); text-decoration:none; color:var(--text); }
+    /* Hairline accent rule at the very top */
+    .topline{ height:1px; background:rgba(255,255,255,.08); }
 
-    /* Main hero panel */
-    .hero{
-      border:1px solid var(--stroke);
-      border-radius: var(--radius2);
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
-      box-shadow: var(--shadow);
-      overflow:hidden;
-      padding: 26px;
+    /* Header */
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:20px 0 18px;
+      border-bottom:1px solid var(--stroke);
     }
+    .brand{
+      font-family:var(--mono); font-size:12px; letter-spacing:.14em;
+      color:var(--muted); text-transform:uppercase;
+    }
+    .brand b{ color:var(--text); font-weight:700; }
+    .brand .sep{ color:var(--accent); }
+    nav{ display:flex; gap:6px; align-items:center; }
+    .navlink{
+      font-size:13px; color:var(--muted);
+      padding:8px 12px; border-radius:8px;
+      border:1px solid transparent; background:transparent; cursor:pointer;
+      font-family:var(--sans);
+    }
+    .navlink:hover{ color:var(--text); border-color:var(--stroke); text-decoration:none; }
 
-    .heroGrid{
-      display:grid;
-      grid-template-columns: 1.25fr .95fr;
-      gap:18px;
-      align-items:stretch;
+    /* Hero */
+    .hero{ padding:56px 0 8px; }
+    .kicker{
+      font-family:var(--mono); font-size:11px; letter-spacing:.22em;
+      color:var(--accent); text-transform:uppercase; margin-bottom:18px;
     }
-    @media (max-width: 980px){
-      .heroGrid{ grid-template-columns:1fr; }
-    }
-
-    /* Left content */
     h1{
-      margin:0;
-      font-size:52px;
-      letter-spacing:-1px;
-      line-height:1.02;
+      margin:0; font-size:64px; line-height:1.0; letter-spacing:-.02em; font-weight:800;
     }
-    @media (max-width: 980px){
-      h1{ font-size:40px; }
+    @media (max-width:760px){ h1{ font-size:42px; } }
+    .role{
+      margin-top:16px; font-size:17px; line-height:1.5; color:var(--muted);
+      max-width:60ch;
     }
-
-    .headline{
-      margin-top:10px;
-      color: var(--muted);
-      font-size:15px;
-      line-height:1.5;
-    }
-
+    .role b{ color:var(--text); }
     .lead{
-      margin-top:18px;
-      color: var(--muted);
-      font-size:15px;
-      line-height:1.75;
-      max-width: 74ch;
+      margin-top:22px; font-size:15.5px; line-height:1.8; color:var(--muted);
+      max-width:78ch;
     }
-    .lead b{ color: rgba(238,242,255,.95); }
+    .lead b{ color:var(--text); }
 
-    .metrics{
-      margin-top:18px;
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:14px;
+    /* Stats strip — dividers, not cards */
+    .stats{
+      margin-top:40px;
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      border-top:1px solid var(--stroke);
+      border-bottom:1px solid var(--stroke);
     }
-    @media (max-width: 980px){
-      .metrics{ grid-template-columns:1fr; }
+    @media (max-width:760px){ .stats{ grid-template-columns:1fr; } }
+    .stat{ padding:22px 22px 20px 0; }
+    .stat + .stat{ border-left:1px solid var(--stroke); padding-left:22px; }
+    @media (max-width:760px){
+      .stat + .stat{ border-left:none; border-top:1px solid var(--stroke); padding-left:0; }
     }
-    .metricCard{
-      border:1px solid var(--stroke);
-      border-radius: var(--radius);
-      background: rgba(0,0,0,.18);
-      padding: 16px 16px 14px;
-      min-height: 110px;
+    .stat .num{
+      font-size:32px; font-weight:800; letter-spacing:-.01em; color:var(--text);
     }
-    .metricBig{
-      font-size:34px;
-      font-weight:800;
-      letter-spacing:.2px;
-      margin-bottom:6px;
+    .stat .num span{ color:var(--accent); }
+    .stat .lbl{ font-size:13px; font-weight:700; margin-top:4px; }
+    .stat .desc{ font-size:13px; line-height:1.55; color:var(--muted); margin-top:4px; }
+
+    /* Skills — quiet text row */
+    .skills{
+      margin-top:20px; display:flex; flex-wrap:wrap; gap:8px;
     }
-    .metricTitle{
-      font-size:15px;
-      font-weight:700;
-      margin-bottom:6px;
-      color: rgba(238,242,255,.92);
-    }
-    .metricDesc{
-      color: var(--muted2);
-      font-size:13px;
-      line-height:1.5;
+    .skill{
+      font-family:var(--mono); font-size:12px; color:var(--muted);
+      border:1px solid var(--stroke); border-radius:999px;
+      padding:6px 12px; background:rgba(255,255,255,.02);
     }
 
-    .skillChips{
-      margin-top:14px;
-      display:flex; flex-wrap:wrap; gap:10px;
+    /* Main two-column: work left, profile right */
+    .main{
+      margin-top:48px;
+      display:grid; grid-template-columns:1.6fr 1fr; gap:40px;
+      align-items:start;
     }
-    .skillChip{
-      border:1px solid var(--stroke);
-      background: rgba(255,255,255,.03);
-      color: var(--muted);
-      padding:8px 12px;
-      border-radius:999px;
-      font-size:13px;
+    @media (max-width:900px){ .main{ grid-template-columns:1fr; } }
+
+    .sectionLabel{
+      font-family:var(--mono); font-size:11px; letter-spacing:.22em;
+      color:var(--accent); text-transform:uppercase;
+      padding-bottom:12px; border-bottom:1px solid var(--stroke);
+      margin-bottom:0;
     }
 
-    /* Right side block */
-    .side{
-      border:1px solid var(--stroke);
-      border-radius: var(--radius);
-      background:
-        radial-gradient(650px 260px at 70% 20%, rgba(154,217,255,.16), transparent 60%),
-        radial-gradient(650px 260px at 30% 85%, rgba(184,167,255,.14), transparent 60%),
-        rgba(0,0,0,.18);
-      padding:16px;
-      display:flex;
-      flex-direction:column;
-      gap:12px;
+    /* Case rows */
+    .case{
+      padding:26px 0;
+      border-bottom:1px solid var(--stroke);
+      display:grid; grid-template-columns:52px 1fr; gap:16px;
     }
+    .case .idx{
+      font-family:var(--mono); font-size:13px; color:var(--accent);
+      padding-top:4px;
+    }
+    .case .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .case .tag{
+      font-size:11.5px; color:var(--muted);
+      border:1px solid var(--stroke); border-radius:999px; padding:4px 10px;
+      background:rgba(255,255,255,.02);
+    }
+    .case h3{
+      margin:0 0 12px; font-size:19px; font-weight:750; letter-spacing:-.01em; line-height:1.3;
+    }
+    .case ul{
+      margin:0; padding-left:18px; color:var(--muted);
+      font-size:14.5px; line-height:1.7;
+    }
+    .case li{ margin:7px 0; }
+    .case li b{ color:var(--text); }
+    .case .foot{ margin-top:12px; font-size:12.5px; color:var(--muted2); line-height:1.5; }
 
-    .sideHeader{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:10px;
-      padding: 4px 4px 0;
+    /* Experience strip — one quiet line */
+    .expStrip{
+      margin-top:44px; padding:16px 0;
+      border-top:1px solid var(--stroke);
+      border-bottom:1px solid var(--stroke);
+      display:flex; flex-wrap:wrap; gap:10px 28px;
+      font-family:var(--mono); font-size:12px; letter-spacing:.06em;
+      color:var(--muted);
     }
-    .sideHeader h2{
-      margin:0;
-      font-size:16px;
-      letter-spacing:.2px;
-    }
-    .sideHeader p{
-      margin:4px 0 0;
-      color:var(--muted2);
-      font-size:12.5px;
-      line-height:1.45;
-    }
+    .expStrip b{ color:var(--text); font-weight:700; }
+    .expStrip .now{ color:var(--accent); }
 
-    .pillRow{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      padding: 0 4px;
+    /* Work cards with visuals */
+    .workCard{
+      border:1px solid var(--stroke); border-radius:14px;
+      background:var(--panel); overflow:hidden;
+      margin-bottom:18px;
     }
+    .workImg{
+      display:block; width:100%; height:230px;
+      object-fit:contain; background:#0b0e12;
+      border-bottom:1px solid var(--stroke);
+    }
+    .workBody{ padding:20px 22px 18px; }
+    .workBody .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .workBody .tag{
+      font-size:11.5px; color:var(--muted);
+      border:1px solid var(--stroke); border-radius:999px; padding:4px 10px;
+      background:rgba(255,255,255,.02);
+    }
+    .workBody h3{
+      margin:0 0 4px; font-size:18px; font-weight:750; letter-spacing:-.01em; line-height:1.3;
+    }
+    .workBody .cmeta{
+      font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
+      color:var(--muted2); text-transform:uppercase; margin-bottom:12px;
+    }
+    .workBody ul{
+      margin:0; padding-left:18px; color:var(--muted);
+      font-size:14px; line-height:1.7;
+    }
+    .workBody li{ margin:6px 0; }
+    .workBody li b{ color:var(--text); }
+    .workBody .foot{ margin-top:12px; font-size:12.5px; color:var(--muted2); line-height:1.5; }
+
+    /* Aside */
+    aside{ position:sticky; top:24px; }
+    @media (max-width:900px){ aside{ position:static; } }
+    .card{
+      border:1px solid var(--stroke); border-radius:14px;
+      background:var(--panel); padding:20px;
+    }
+    .card + .card{ margin-top:14px; }
+    .card h2{ margin:0; font-size:15px; font-weight:750; }
+    .card .sub{ margin:6px 0 0; font-size:13px; color:var(--muted); line-height:1.55; }
+    .pills{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
     .pill{
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:999px;
-      padding:8px 10px;
-      font-size:13px;
-      color: rgba(238,242,255,.92);
-      background: rgba(255,255,255,.05);
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
+      border:1px solid var(--stroke2); border-radius:999px;
+      padding:7px 11px; font-size:13px; background:rgba(255,255,255,.03);
+      display:inline-flex; align-items:center; gap:7px;
     }
-    .pill small{ color: var(--muted2); font-size:12px; }
+    .pill small{ color:var(--muted); font-size:12px; }
 
-    .sideNote{
-      padding: 4px 4px 0;
-      color: var(--muted2);
-      font-size:12.5px;
-      line-height:1.55;
-    }
-
-    .sideCtas{
-      display:flex;
-      gap:12px;
-      margin-top: 6px;
-      padding: 0 4px;
-      flex-wrap:wrap;
-    }
-
-    /* CTA emphasis (bigger + more obvious) */
+    .ctaRow{ display:flex; flex-direction:column; gap:10px; margin-top:16px; }
     .btnPrimary{
-      flex: 1 1 180px;
-      display:inline-flex;
-      justify-content:center;
-      align-items:center;
-      gap:10px;
-      padding:14px 16px;          /* increased */
-      border-radius: 16px;         /* increased */
-      border:1px solid rgba(255,255,255,.18);
-      background: linear-gradient(135deg, var(--btnPrimaryA), var(--btnPrimaryB));
-      color: var(--btnText);
-      font-weight:950;
-      font-size:15px;              /* increased */
-      box-shadow: 0 18px 30px rgba(0,0,0,.28);
-      transform: translateZ(0);
+      display:flex; justify-content:center; align-items:center; gap:8px;
+      padding:14px 16px; border-radius:10px;
+      background:#1c222b; color:var(--text);
+      font-weight:700; font-size:14.5px;
+      border:1px solid var(--stroke2);
     }
-    .btnPrimary:hover{ text-decoration:none; filter: brightness(1.03); }
-    .btnPrimary:focus{ outline:2px solid rgba(154,217,255,.35); outline-offset:2px; }
-
+    .btnPrimary:hover{ text-decoration:none; border-color:var(--accent); }
     .btnSecondary{
-      flex: 1 1 140px;
-      display:inline-flex;
-      justify-content:center;
-      align-items:center;
-      gap:10px;
-      padding:14px 16px;          /* increased */
-      border-radius: 16px;         /* increased */
-      border:1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.06);
-      color: rgba(238,242,255,.92);
-      font-weight:950;
-      font-size:15px;              /* increased */
-      cursor:pointer;
+      display:flex; justify-content:center; align-items:center; gap:8px;
+      padding:14px 16px; border-radius:10px;
+      background:transparent; color:var(--text);
+      font-weight:700; font-size:14.5px;
+      border:1px solid var(--stroke2); cursor:pointer;
     }
-    .btnSecondary:hover{ text-decoration:none; border-color: rgba(154,217,255,.30); }
+    .btnSecondary:hover{ text-decoration:none; border-color:var(--accent); }
 
-    .box{
-      border:1px solid var(--stroke);
-      background: rgba(0,0,0,.14);
-      border-radius: 16px;
-      padding: 12px;
-      margin-top: 2px;
+    .noteTitle{
+      font-size:12px; font-weight:800; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--muted); margin-bottom:6px;
     }
-    .boxTitle{
-      font-size:13px;
-      font-weight:900;
-      margin-bottom:6px;
-      color: rgba(238,242,255,.92);
-    }
-    .boxText{
-      color: var(--muted2);
-      font-size:12.5px;
-      line-height:1.55;
-    }
-
-    /* Lower case study cards */
-    .lowerGrid{
-      margin-top:18px;
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:18px;
-    }
-    @media (max-width: 980px){
-      .lowerGrid{ grid-template-columns:1fr; }
-    }
-
-    .caseCard{
-      border:1px solid var(--stroke);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.03);
-      box-shadow: 0 18px 40px rgba(0,0,0,.30);
-      padding: 18px;
-    }
-    .caseTop{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-bottom:10px;
-    }
-    .caseTag{
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.04);
-      color: var(--muted);
-      border-radius:999px;
-      padding:7px 10px;
-      font-size:12.5px;
-    }
-    .caseTitle{
-      font-size:18px;
-      font-weight:950;
-      margin: 8px 0 10px;
-      letter-spacing:-.2px;
-    }
-    .caseList{
-      margin:0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size:14px;
-      line-height:1.65;
-    }
-    .caseList li{ margin:8px 0; }
-    .caseList b{ color: rgba(238,242,255,.95); }
-
-    .caseFoot{
-      margin-top:12px;
-      color: var(--muted2);
-      font-size:12.5px;
-      line-height:1.5;
+    .noteText{ font-size:13px; line-height:1.6; color:var(--muted); }
+    .noteText code{
+      font-family:var(--mono); font-size:12px; color:var(--text);
+      background:rgba(255,255,255,.06); border-radius:6px; padding:1px 6px;
     }
 
     /* Footer */
-    .footer{
-      margin-top: 16px;
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
-      color: var(--muted2);
-      font-size:13px;
-      padding: 10px 4px 0;
+    footer{
+      margin-top:48px; padding-top:20px;
+      border-top:1px solid var(--stroke);
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      color:var(--muted2); font-size:13px; line-height:1.7;
     }
-    .footer a{ color: var(--muted); }
-    .footer a:hover{ color: var(--text); }
+    footer a{ color:var(--muted); }
+    footer a:hover{ color:var(--text); }
 
     /* Toast */
     .toast{
-      position:fixed;
-      left:50%;
-      bottom:18px;
-      transform:translateX(-50%);
-      display:none;
-      gap:10px;
-      align-items:center;
-      padding:10px 12px;
-      border-radius:14px;
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      display:none; gap:10px; align-items:center;
+      padding:10px 14px; border-radius:12px;
       border:1px solid var(--stroke2);
-      background: rgba(10,14,30,.80);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow);
-      z-index:99;
-      color: rgba(238,242,255,.92);
-      font-size:13px;
-      max-width: calc(100% - 24px);
+      background:rgba(13,17,23,.92); backdrop-filter:blur(10px);
+      box-shadow:0 18px 60px rgba(0,0,0,.5); z-index:99;
+      color:var(--text); font-size:13px; max-width:calc(100% - 24px);
     }
     .toast.show{ display:flex; }
     .toastDot{
       width:9px; height:9px; border-radius:99px;
-      background: rgba(52,211,153,.95);
-      box-shadow: 0 0 0 5px rgba(52,211,153,.14);
+      background:var(--accent); box-shadow:0 0 0 5px rgba(45,212,191,.14);
     }
     .kbd{
-      font-family: var(--mono);
-      font-size:12px;
-      color: var(--muted2);
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:10px;
-      padding: 2px 7px;
-      background: rgba(255,255,255,.03);
+      font-family:var(--mono); font-size:12px; color:var(--muted2);
+      border:1px solid var(--stroke); border-radius:8px; padding:2px 7px;
+      background:rgba(255,255,255,.03);
     }
   </style>
 </head>
 
 <body>
+  <div class="topline"></div>
   <div class="wrap">
-    <div class="topRow">
-      <div class="topLeft">
-        <span class="dot" aria-hidden="true"></span>
-        <span>Portfolio · GitHub Pages</span>
+    <header>
+      <div class="brand"><b>Kwangwon (Andy) Lee</b> <span class="sep">/</span> Portfolio</div>
+      <nav>
+        <a class="navlink" href="https://www.linkedin.com/in/andy-kwangwon-lee/" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="navlink" type="button" id="emailBtn">Email</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">Mechanical System Design — Portfolio</div>
+      <h1>Kwangwon (Andy) Lee</h1>
+      <p class="role">Senior Mechanical Design Professional · Electro-Mechanical Systems · System Architecture · DFM/DFA</p>
+      <p class="lead">
+        Senior Mechanical Engineer with 20+ years delivering production-ready <b>electromechanical systems</b> from concept through stable mass production.
+        Currently at <b>Myant</b>, I integrate rigid ECG/PPG sensor electronics into soft textile structures for wearable medical devices — without compromising wearer comfort, signal quality, or manufacturability.
+        Before that at <b>Alentic</b>, I led the mechanical architecture of a portable CBC diagnostic system under <b>ISO 13485</b> design controls, and at <b>Pantech</b> I led mechanical design and mass production of <b>15+ mobile programs at 200K–1M+ units</b> per model.
+        Strong ownership of system-level mechanical architecture, <b>PCB-to-enclosure integration</b>, precision mechanisms, injection-molded enclosures, tolerance stack-up, and DFM/DFA within tightly constrained electronic assemblies.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">200K–1M<span>+</span></div>
+          <div class="lbl">Units per Model</div>
+          <div class="desc">15+ mobile programs led from concept through mass production at 200K–1M+ units per model.</div>
+        </div>
+        <div class="stat">
+          <div class="num">30<span>%</span></div>
+          <div class="lbl">Cost Reduction</div>
+          <div class="desc">Consumable cost down ~30% by redesigning machined acrylic parts for injection molding.</div>
+        </div>
+        <div class="stat">
+          <div class="num">200→50 <span>µm</span></div>
+          <div class="lbl">Alignment Variation Cut</div>
+          <div class="desc">Optical alignment variation cut from 200 µm to 50 µm with dedicated fixtures and datums.</div>
+        </div>
       </div>
-      <div class="topRight">
-        <a class="tinyBtn" href="https://www.linkedin.com/in/andy-kwangwon-lee/" target="_blank" rel="noopener">LinkedIn</a>
-        <button class="tinyBtn" type="button" id="emailBtn">Email</button>
+
+      <div class="skills" aria-label="skills">
+        <span class="skill">System Architecture</span>
+        <span class="skill">Electromechanical Integration</span>
+        <span class="skill">Wearable Medical Devices</span>
+        <span class="skill">Rigid-to-Soft Integration</span>
+        <span class="skill">ECAD–MCAD Reviews</span>
+        <span class="skill">Altium Coordination</span>
+        <span class="skill">Precision Mechanisms</span>
+        <span class="skill">Injection Molding</span>
+        <span class="skill">GD&amp;T / Stack-up</span>
+        <span class="skill">DFM/DFA</span>
+        <span class="skill">Manufacturing Scale</span>
+        <span class="skill">Design Transfer</span>
       </div>
+    </section>
+
+    <div class="expStrip">
+      <span><b>Myant</b> · 2026—Present <span class="now">●</span></span>
+      <span><b>Alentic</b> · 2019—2026</span>
+      <span><b>Winnerswon</b> · 2015—2018</span>
+      <span><b>Pantech</b> · 2004—2015</span>
+      <span><b>ShellLine</b> · 2003—2004</span>
     </div>
 
-    <div class="hero">
-      <div class="heroGrid">
-        <!-- LEFT -->
-        <div>
-          <h1>Kwangwon (Andy) Lee</h1>
+    <div class="main">
+      <section>
+        <div class="sectionLabel">Selected Work</div>
 
-          <!-- Field-neutral headline -->
-          <div class="headline">
-            Senior Mechanical Design Professional · Electro-Mechanical Systems · System Architecture · DFM/DFA
-          </div>
-
-          <!-- Field-neutral, system-strong summary — most recent first -->
-          <div class="lead">
-            Senior Mechanical Engineer with 20+ years delivering production-ready <b>electromechanical systems</b> from concept through stable mass production.
-            Currently at <b>Myant</b>, I integrate rigid ECG/PPG sensor electronics into soft textile structures for wearable medical devices — without compromising wearer comfort, signal quality, or manufacturability.
-            Before that at <b>Alentic</b>, I led the mechanical architecture of a portable CBC diagnostic system under <b>ISO 13485</b> design controls, and at <b>Pantech</b> I led mechanical design and mass production of <b>15+ mobile programs at 200K–1M+ units</b> per model.
-            Strong ownership of system-level mechanical architecture, <b>PCB-to-enclosure integration</b>, precision mechanisms, injection-molded enclosures, tolerance stack-up, and DFM/DFA within tightly constrained electronic assemblies.
-          </div>
-
-          <div class="metrics">
-            <div class="metricCard">
-              <div class="metricBig">200K–1M+</div>
-              <div class="metricTitle">Units per Model</div>
-              <div class="metricDesc">15+ mobile programs led from concept through mass production at 200K–1M+ units per model.</div>
+        <article class="workCard">
+          <img class="workImg" src="./images/myant_skiin.png" alt="Myant SKIIN — smart textile-integrated wearable sensor platform" />
+          <div class="workBody">
+            <div class="tags">
+              <span class="tag">Selected Case Study</span>
+              <span class="tag">Current Role</span>
+              <span class="tag">Wearable Medical Devices</span>
             </div>
-
-            <div class="metricCard">
-              <div class="metricBig">30%</div>
-              <div class="metricTitle">Cost Reduction</div>
-              <div class="metricDesc">Consumable cost down ~30% by redesigning machined acrylic parts for injection molding.</div>
-            </div>
-
-            <div class="metricCard">
-              <div class="metricBig">200→50 µm</div>
-              <div class="metricTitle">Alignment Variation Cut</div>
-              <div class="metricDesc">Optical alignment variation cut from 200 µm to 50 µm with dedicated fixtures and datums.</div>
-            </div>
+            <h3>Myant — Smart Textile-Integrated Wearable Medical Devices</h3>
+            <div class="cmeta">Myant Corp. · 2026 — Present</div>
+            <ul>
+              <li><b>Integrating</b> rigid ECG/PPG sensor electronics into soft textile structures for patient-facing Class I wearables.</li>
+              <li><b>Carried</b> mechanical design iterations through design completion, with ultrasonic welding, heat staking, and mechanical retention replacing adhesive-only assembly.</li>
+              <li><b>Defining</b> early mechanical architecture for a sleep-monitoring wearable project.</li>
+            </ul>
+            <div class="foot">Full details, visuals, and results are documented in the portfolio PDF.</div>
           </div>
+        </article>
 
-          <!-- Skills: more system-level, still neutral -->
-          <div class="skillChips" aria-label="skills">
-            <span class="skillChip">System Architecture</span>
-            <span class="skillChip">Electromechanical Integration</span>
-            <span class="skillChip">Wearable Medical Devices</span>
-            <span class="skillChip">Rigid-to-Soft Integration</span>
-            <span class="skillChip">ECAD–MCAD Reviews</span>
-            <span class="skillChip">Altium Coordination</span>
-            <span class="skillChip">Precision Mechanisms</span>
-            <span class="skillChip">Injection Molding</span>
-            <span class="skillChip">GD&amp;T / Stack-up</span>
-            <span class="skillChip">DFM/DFA</span>
-            <span class="skillChip">Manufacturing Scale</span>
-            <span class="skillChip">Design Transfer</span>
-          </div>
-        </div>
-
-        <!-- RIGHT -->
-        <div class="side">
-          <div class="sideHeader">
-            <div>
-              <h2>Quick Profile</h2>
-              <p>High-signal summary for recruiters and hiring managers.</p>
+        <article class="workCard">
+          <img class="workImg" src="./images/alentic_cbc_exploded.png" alt="Alentic portable CBC diagnostic system — exploded assembly" />
+          <div class="workBody">
+            <div class="tags">
+              <span class="tag">Selected Case Study</span>
+              <span class="tag">Precision System</span>
+              <span class="tag">Design Controls</span>
             </div>
+            <h3>Alentic Microscience — Portable CBC Diagnostic System</h3>
+            <div class="cmeta">Alentic Microscience · 2019 — 2026</div>
+            <ul>
+              <li><b>Reduced unit cost by ~30%</b> through injection molding transition while owning hinge mechanism architecture and PCBA integration.</li>
+              <li><b>Improved production uptime by ~20%</b> by leading root-cause investigations, corrective actions, and reliability redesign.</li>
+              <li><b>Coordinated</b> cross-functionally across electrical, software, optics, and quality teams to reach manufacturing readiness.</li>
+            </ul>
+            <div class="foot">Full details, visuals, and results are documented in the portfolio PDF.</div>
           </div>
+        </article>
 
-          <div class="pillRow">
+        <article class="workCard">
+          <img class="workImg" src="./images/pantech_phones_june.png" alt="Pantech smartphones — high-volume mobile devices" />
+          <div class="workBody">
+            <div class="tags">
+              <span class="tag">Selected Case Study</span>
+              <span class="tag">High-Volume</span>
+              <span class="tag">Consumer Electronics</span>
+            </div>
+            <h3>Pantech — Smartphones &amp; Mobile Devices</h3>
+            <div class="cmeta">Pantech Co. · 2004 — 2015</div>
+            <ul>
+              <li><b>Led</b> mechanical design across <b>15+ programs</b> with tight packaging constraints and production ramp support.</li>
+              <li><b>Designed</b> slider &amp; flip hinge mechanisms; executed tolerance stack-up, reliability validation, and tooling issue resolution.</li>
+              <li><b>Delivered</b> at scale: <b>200k–1M+</b> units/model; recognized with Best Engineer Award (2011).</li>
+            </ul>
+            <div class="foot">Full program scope and design ownership are included in the portfolio PDF.</div>
+          </div>
+        </article>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h2>Quick Profile</h2>
+          <p class="sub">High-signal summary for recruiters and hiring managers.</p>
+          <div class="pills">
             <div class="pill"><b>20+</b> <small>years</small></div>
             <div class="pill"><b>System</b> <small>ownership</small></div>
             <div class="pill"><b>PCB</b> <small>integration</small></div>
             <div class="pill"><b>DFM/DFA</b> <small>+ tooling</small></div>
             <div class="pill"><b>1M+</b> <small>units</small></div>
           </div>
-
-          <div class="sideNote">
-            Download the full PDF for detailed case studies, visuals, and outcomes.
-          </div>
-
-          <!-- UPDATED FILE NAME -->
-          <div class="sideCtas">
-            <a class="btnPrimary" href="./Andy_Lee_Mechanical_Portfolio.pdf" target="_blank" rel="noopener">🔎 Open PDF</a>
-            <a class="btnSecondary" href="./Andy_Lee_Mechanical_Portfolio.pdf" download>⬇ Download</a>
-          </div>
-
-          <div class="box">
-            <div class="boxTitle">NDA / Sharing Notice</div>
-            <div class="boxText">
-              This site includes high-level summaries only. No confidential drawings, specifications, or internal documents are shared publicly.
-              The PDF is provided for recruiting/interview purposes.
-            </div>
-          </div>
-
-          <div class="box">
-            <div class="boxTitle">Quick Tip</div>
-            <div class="boxText">
-              If the PDF link shows 404, confirm the PDF is uploaded to the repo root and the filename matches exactly.
-              Current filename: <span style="font-family:var(--mono);">Andy_Lee_Mechanical_Portfolio.pdf</span>
-            </div>
+          <p class="sub" style="margin-top:14px;">Download the full PDF for detailed case studies, visuals, and outcomes.</p>
+          <div class="ctaRow">
+            <a class="btnPrimary" href="./Andy_Lee_Mechanical_Portfolio.pdf" target="_blank" rel="noopener">Open PDF</a>
+            <a class="btnSecondary" href="./Andy_Lee_Mechanical_Portfolio.pdf" download>Download</a>
           </div>
         </div>
-      </div>
 
-      <div class="lowerGrid">
-        <div class="caseCard">
-          <div class="caseTop">
-            <span class="caseTag">Selected Case Study</span>
-            <span class="caseTag">Current Role</span>
-            <span class="caseTag">Wearable Medical Devices</span>
+        <div class="card">
+          <div class="noteTitle">NDA / Sharing Notice</div>
+          <div class="noteText">
+            This site includes high-level summaries only. No confidential drawings, specifications, or internal documents are shared publicly.
+            The PDF is provided for recruiting/interview purposes.
           </div>
-          <div class="caseTitle">Myant — Smart Textile-Integrated Wearable Medical Devices</div>
-          <ul class="caseList">
-            <li><b>Integrating</b> rigid ECG/PPG sensor electronics into soft textile structures for patient-facing Class I wearables.</li>
-            <li><b>Carried</b> mechanical design iterations through design completion, with ultrasonic welding, heat staking, and mechanical retention replacing adhesive-only assembly.</li>
-            <li><b>Defining</b> early mechanical architecture for a sleep-monitoring wearable project.</li>
-          </ul>
-          <div class="caseFoot">Full details, visuals, and results are documented in the portfolio PDF.</div>
         </div>
 
-        <div class="caseCard">
-          <div class="caseTop">
-            <span class="caseTag">Selected Case Study</span>
-            <span class="caseTag">Precision System</span>
-            <span class="caseTag">Design Controls</span>
+        <div class="card">
+          <div class="noteTitle">Quick Tip</div>
+          <div class="noteText">
+            If the PDF link shows 404, confirm the PDF is uploaded to the repo root and the filename matches exactly.
+            Current filename: <code>Andy_Lee_Mechanical_Portfolio.pdf</code>
           </div>
-          <div class="caseTitle">Alentic Microscience — Portable CBC Diagnostic System</div>
-          <ul class="caseList">
-            <li><b>Reduced unit cost by ~30%</b> through injection molding transition while owning hinge mechanism architecture and PCBA integration.</li>
-            <li><b>Improved production uptime by ~20%</b> by leading root-cause investigations, corrective actions, and reliability redesign.</li>
-            <li><b>Coordinated</b> cross-functionally across electrical, software, optics, and quality teams to reach manufacturing readiness.</li>
-          </ul>
-          <div class="caseFoot">Full details, visuals, and results are documented in the portfolio PDF.</div>
         </div>
-
-        <div class="caseCard">
-          <div class="caseTop">
-            <span class="caseTag">Selected Case Study</span>
-            <span class="caseTag">High-Volume</span>
-            <span class="caseTag">Consumer Electronics</span>
-          </div>
-          <div class="caseTitle">Pantech — Smartphones &amp; Mobile Devices</div>
-          <ul class="caseList">
-            <li><b>Led</b> mechanical design across <b>15+ programs</b> with tight packaging constraints and production ramp support.</li>
-            <li><b>Designed</b> slider &amp; flip hinge mechanisms; executed tolerance stack-up, reliability validation, and tooling issue resolution.</li>
-            <li><b>Delivered</b> at scale: <b>200k–1M+</b> units/model; recognized with Best Engineer Award (2011).</li>
-          </ul>
-          <div class="caseFoot">Full program scope and design ownership are included in the portfolio PDF.</div>
-        </div>
-      </div>
-
-      <div class="footer">
-        <div>
-          Toronto, ON · <span id="emailText">a7898586@gmail.com</span> · <span id="phoneText">+1 226-789-8586</span> · Updated December 2026
-        </div>
-        <div>
-          <a href="./Andy_Lee_Mechanical_Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF</a>
-          &nbsp;&nbsp;·&nbsp;&nbsp;
-          <a href="https://www.linkedin.com/in/andy-kwangwon-lee/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
+      </aside>
     </div>
+
+    <footer>
+      <div>
+        Toronto, ON · <span id="emailText">a7898586@gmail.com</span> · <span id="phoneText">+1 226-789-8586</span> · Updated December 2026
+      </div>
+      <div>
+        <a href="./Andy_Lee_Mechanical_Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF</a>
+        &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a href="https://www.linkedin.com/in/andy-kwangwon-lee/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
